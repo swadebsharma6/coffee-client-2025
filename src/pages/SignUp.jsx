@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { Link } from "react-router";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const SignUp = () => {
   const { signUpUser } = useContext(AuthContext);
@@ -30,24 +31,39 @@ const SignUp = () => {
         }
 
         //Send dat to the Backend Server
-        fetch(`https://coffee-server-2025.vercel.app/users`, {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-          },
-          body: JSON.stringify(profile),
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            if (data.insertedId) {
+
+        axios.post(`https://coffee-server-2025.vercel.app/users`, profile)
+        .then(data =>{
+          if(data.data.insertedId){
               Swal.fire({
                 title: "User signup successful !",
                 icon: "success",
                 draggable: true,
                 timer: 1500,
               });
-            }
-          });
+          }
+        })
+        
+
+
+        // fetch(`https://coffee-server-2025.vercel.app/users`, {
+        //   method: "POST",
+        //   headers: {
+        //     "content-type": "application/json",
+        //   },
+        //   body: JSON.stringify(profile),
+        // })
+        //   .then((res) => res.json())
+        //   .then((data) => {
+        //     if (data.insertedId) {
+        //       Swal.fire({
+        //         title: "User signup successful !",
+        //         icon: "success",
+        //         draggable: true,
+        //         timer: 1500,
+        //       });
+        //     }
+        //   });
       })
       .catch((error) => {
         console.log(error.message);

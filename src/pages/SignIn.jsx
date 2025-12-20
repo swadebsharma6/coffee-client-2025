@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { Link } from "react-router";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const SignIn = () => {
   const { signInUser } = useContext(AuthContext);
@@ -21,28 +22,42 @@ const SignIn = () => {
           lastSignInTime: user?.metadata?.lastSignInTime,
         };
         //update last signin to the database
-        fetch(`https://coffee-server-2025.vercel.app/users`, {
-          method: "PATCH",
-          headers: {
-            "content-type": "application/json",
-          },
-          body: JSON.stringify(signinInfo),
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            if (data.modifiedCount) {
-              Swal.fire({
+
+        // Using Axios
+        axios.patch(`https://coffee-server-2025.vercel.app/users`, signinInfo)
+        .then(data =>{
+          if(data.data.modifiedCount){
+            Swal.fire({
                 position: "top",
                 icon: "success",
                 title: "User Signin Successfully",
                 showConfirmButton: false,
                 timer: 1500,
               });
+          }
+        })
+        // fetch(`https://coffee-server-2025.vercel.app/users`, {
+        //   method: "PATCH",
+        //   headers: {
+        //     "content-type": "application/json",
+        //   },
+        //   body: JSON.stringify(signinInfo),
+        // })
+        //   .then((res) => res.json())
+        //   .then((data) => {
+        //     if (data.modifiedCount) {
+        //       Swal.fire({
+        //         position: "top",
+        //         icon: "success",
+        //         title: "User Signin Successfully",
+        //         showConfirmButton: false,
+        //         timer: 1500,
+        //       });
 
-              // 
-              form.reset();
-            }
-          });
+        //       // 
+        //       form.reset();
+        //     }
+        //   });
       })
       .catch((error) => {
         console.log(error.message);
