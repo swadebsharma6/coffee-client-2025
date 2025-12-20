@@ -16,7 +16,7 @@ const CoffeeCard = ({ coffee, setCoffees, coffees }) => {
     }).then((result) => {
       if (result.isConfirmed) {
         // Send to Sever
-        fetch(`http://localhost:3000/coffees/${id}`, {
+        fetch(`https://coffee-server-2025.vercel.app/coffees/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

@@ -18,7 +18,7 @@ const Users = () => {
     }).then((result) => {
       if (result.isConfirmed) {
         //Delete send data to backend server
-        fetch(`http://localhost:3000/users/${id}`, {
+        fetch(`https://coffee-server-2025.vercel.app/users/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

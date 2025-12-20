@@ -8,7 +8,7 @@ const AddCoffee = () => {
     const coffeeData = Object.fromEntries(formData.entries());
     console.log(coffeeData);
     // Send to backed
-    fetch(`http://localhost:3000/coffees`, {
+    fetch(`https://coffee-server-2025.vercel.app/coffees`, {
       method: "POST",
       headers: {
         "content-type": "application/json",

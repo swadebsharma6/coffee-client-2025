@@ -12,7 +12,7 @@ const UpdateCoffee = () => {
     const coffeeData = Object.fromEntries(formData.entries());
 
     //Send to Server
-    fetch(`http://localhost:3000/coffees/${_id}`, {
+    fetch(`https://coffee-server-2025.vercel.app/coffees/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",

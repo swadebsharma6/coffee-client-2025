@@ -30,7 +30,7 @@ const SignUp = () => {
         }
 
         //Send dat to the Backend Server
-        fetch(`http://localhost:3000/users`, {
+        fetch(`https://coffee-server-2025.vercel.app/users`, {
           method: "POST",
           headers: {
             "content-type": "application/json",

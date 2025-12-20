@@ -22,7 +22,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => fetch(`http://localhost:3000/coffees`),
+        loader: () => fetch(`https://coffee-server-2025.vercel.app/coffees`),
         Component: Home,
       },
       {
@@ -32,18 +32,18 @@ const router = createBrowserRouter([
       {
         path: "coffee-details/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/coffees/${params.id}`),
+          fetch(`https://coffee-server-2025.vercel.app/coffees/${params.id}`),
         Component: CoffeeDetails,
       },
       {
         path: "updateCoffee/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/coffees/${params.id}`),
+          fetch(`https://coffee-server-2025.vercel.app/coffees/${params.id}`),
         Component: UpdateCoffee,
       },
       {
         path: 'users',
-        loader: ()=> fetch(`http://localhost:3000/users`),
+        loader: ()=> fetch(`https://coffee-server-2025.vercel.app/users`),
         Component: Users
       },
       {
